@@ -6,7 +6,6 @@ A full-stack inventory management system built with **FastAPI** (Python) backend
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.111.0-009688?logo=fastapi)
 ![React](https://img.shields.io/badge/React-19.2.4-61DAFB?logo=react)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-336791?logo=postgresql)
-![License](https://img.shields.io/badge/license-MIT-green)
 
 ## ✨ Features
 
@@ -348,34 +347,7 @@ gunicorn app.main:app -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
 ```bash
 cd frontend
 npm run build
-# Output will be in dist/ directory
-```
 
-## 🌐 Deployment
-
-### Docker Deployment (Recommended)
-
-**Backend Dockerfile**:
-```dockerfile
-FROM python:3.10-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-
-**Frontend Dockerfile**:
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
-FROM nginx:alpine
-COPY --from=0 /app/dist /usr/share/nginx/html
-```
 
 ### Environment Variables
 
@@ -387,50 +359,5 @@ COPY --from=0 /app/dist /usr/share/nginx/html
 
 **Frontend**:
 - `VITE_API_URL`: Backend API URL
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👤 Author
-
-**Patel Udit**
-- GitHub: [@PatelUdit15](https://github.com/PatelUdit15)
-- Repository: [Inventory_System](https://github.com/PatelUdit15/Inventory_System)
-
-## 🙏 Acknowledgments
-
-- FastAPI for the amazing Python web framework
-- React team for the powerful UI library
-- SQLAlchemy for the excellent ORM
-- Tailwind CSS for the utility-first CSS framework
-
-## 📞 Support
-
-For support, open an issue in the [GitHub repository](https://github.com/PatelUdit15/Inventory_System/issues).
-
-## 🗺️ Roadmap
-
-- [ ] Barcode scanning support
-- [ ] Multi-currency support
-- [ ] Advanced reporting with PDF export
-- [ ] Email notifications for low stock
-- [ ] Mobile app (React Native)
-- [ ] Batch operations
-- [ ] API rate limiting
-- [ ] Multi-tenancy support
-- [ ] Inventory forecasting with AI
-
----
 
 **⭐ Star this repository if you find it helpful!**
